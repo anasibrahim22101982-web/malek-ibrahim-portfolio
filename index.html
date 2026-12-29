@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="doc-title">مالك إبراهيم — تصميم مالك | بورتفوليو طالب ثانوي ومهتم بتطوير الويب والهكر الأخلاقي</title>
+  <meta
+    id="doc-description"
+    name="description"
+    content="الملف الشخصي والأكاديمي لمالك إبراهيم (Malek Ibrahim)، طالب بالصف الأول الثانوي بمدرسة EGLS — مهتم بتطوير الويب والهكر الأخلاقي."
+  />
+  <meta name="theme-color" id="meta-theme-color" content="#10141a" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23202834'/%3E%3Cstop offset='100%25' stop-color='%2310141a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)' stroke='%235cc8d7' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%235cc8d7' font-family='Georgia,serif' font-size='26' font-weight='700'%3EM%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Apply saved theme before paint to prevent flicker -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("malek_portfolio_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Editorial Bilingual Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient liquid-glass refraction backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="ambient-orb orb-cyan"></span>
+    <span class="ambient-orb orb-blue"></span>
+    <span class="ambient-orb orb-emerald"></span>
+  </div>
+  <!-- Subtle tactile grain layer -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Reading progress hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Liquid Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-shell">
+      <div class="header-inner glass-bar">
+        <a href="#top" class="brand" id="nav-brand">
+          <span class="brand-mark" id="brand-initials" aria-hidden="true">م.إ</span>
+          <span class="brand-name" id="brand-name">مالك إبراهيم</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#about" class="nav-link" data-nav="about">عنّي</a>
+          <a href="#languages" class="nav-link" data-nav="languages">اللغات</a>
+          <a href="#projects" class="nav-link" data-nav="projects">المشاريع</a>
+          <a href="#achievements" class="nav-link" data-nav="achievements">الإنجازات</a>
+          <a href="#activities" class="nav-link" data-nav="activities">الأنشطة</a>
+          <a href="#contact" class="nav-link" data-nav="contact">تواصل معي</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-pill theme-toggle"
+            id="theme-toggle"
+            aria-label="تفعيل الوضع النهاري"
+            title="تفعيل الوضع النهاري"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="فتح القائمة"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer glass-panel" id="mobile-drawer" hidden>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#about" class="mobile-link" data-nav="about">عنّي</a>
+          <a href="#languages" class="mobile-link" data-nav="languages">اللغات</a>
+          <a href="#projects" class="mobile-link" data-nav="projects">المشاريع</a>
+          <a href="#achievements" class="mobile-link" data-nav="achievements">الإنجازات</a>
+          <a href="#activities" class="mobile-link" data-nav="activities">الأنشطة</a>
+          <a href="#contact" class="mobile-link" data-nav="contact">تواصل معي</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker gsap-hero" id="hero-kicker">الصف الأول الثانوي · مدرسة EGLS</p>
+
+          <h1 class="hero-headline gsap-hero" id="hero-headline">
+            <span id="hero-line-1">مالك إبراهيم،</span>
+            <em id="hero-line-2">تطوير الويب والهكر الأخلاقي.</em>
+          </h1>
+
+          <p class="hero-summary gsap-hero" id="hero-summary"></p>
+
+          <div class="hero-actions gsap-hero">
+            <a href="#projects" class="btn btn-primary" id="hero-primary-cta">
+              <span>استعرض المشاريع</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="btn btn-glass" id="hero-secondary-cta">تواصل معي</a>
+            <button type="button" class="btn btn-text" id="print-cv-btn">طباعة / حفظ PDF</button>
+          </div>
+
+          <ul class="hero-socials gsap-hero" id="hero-socials" aria-label="Social profiles"></ul>
+        </div>
+
+        <figure class="hero-portrait gsap-portrait">
+          <div class="portrait-glass glass-panel">
+            <div class="portrait-frame">
+              <img
+                id="hero-portrait-img"
+                src="./assets/malek_portrait.jpg"
+                alt="مالك إبراهيم"
+                width="578"
+                height="1024"
+                loading="eager"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span id="portrait-caption-text">مالك إبراهيم — 2026</span>
+              <span class="mono" id="portrait-year">2029</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <!-- Compact Liquid Glass Metrics Strip -->
+      <div class="container">
+        <div class="stats-strip glass-panel gsap-stagger-group" id="stats-strip" role="list"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <span class="section-index mono" id="about-index">01</span>
+          <h2 class="section-title" id="about-title">نبذة عنّي</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative gsap-reveal">
+            <p class="about-lead" id="about-lead"></p>
+            <div class="about-body" id="about-paragraphs"></div>
+          </div>
+
+          <aside class="facts-panel glass-panel glass-sheen gsap-reveal" aria-labelledby="facts-title">
+            <h3 class="facts-heading" id="facts-title">ملف أكاديمي سريع</h3>
+            <dl class="facts-list" id="facts-list"></dl>
+          </aside>
+        </div>
+
+        <!-- Focus Areas (Web Development & Ethical Hacking) -->
+        <div class="focus-block">
+          <h3 class="focus-heading gsap-reveal" id="focus-title">مجالات اهتمامي ودراستي</h3>
+          <div class="focus-grid gsap-stagger-group" id="focus-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="section section-tinted" id="languages" aria-labelledby="languages-title">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <span class="section-index mono" id="languages-index">02</span>
+          <h2 class="section-title" id="languages-title">اللغات</h2>
+          <p class="section-subtitle" id="languages-subtitle"></p>
+        </div>
+
+        <div class="languages-grid gsap-stagger-group" id="languages-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header section-header-split gsap-reveal">
+          <div>
+            <span class="section-index mono" id="projects-index">03</span>
+            <h2 class="section-title" id="projects-title">الأعمال والمشاريع</h2>
+            <p class="section-subtitle" id="projects-subtitle"></p>
+          </div>
+
+          <div
+            class="filter-bar glass-pill-bar"
+            id="project-filters"
+            role="tablist"
+            aria-label="Project categories"
+          ></div>
+        </div>
+
+        <div class="projects-grid gsap-stagger-group" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section section-tinted" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <span class="section-index mono" id="achievements-index">04</span>
+          <h2 class="section-title" id="achievements-title">الإنجازات والتكريمات</h2>
+          <p class="section-subtitle" id="achievements-subtitle"></p>
+        </div>
+
+        <ol class="ledger-list glass-panel gsap-stagger-group" id="achievements-list"></ol>
+      </div>
+    </section>
+
+    <!-- Activities & Skills Section -->
+    <section class="section" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <span class="section-index mono" id="activities-index">05</span>
+          <h2 class="section-title" id="activities-title">الأنشطة والاهتمامات</h2>
+          <p class="section-subtitle" id="activities-subtitle"></p>
+        </div>
+
+        <div class="activities-grid gsap-stagger-group" id="activities-grid"></div>
+
+        <!-- Skills Index inside a frosted liquid-glass surface -->
+        <div class="skills-block glass-panel glass-sheen gsap-reveal" aria-labelledby="skills-title">
+          <div class="skills-header">
+            <span class="section-index mono" id="skills-index">06</span>
+            <h3 class="skills-title" id="skills-title">المهارات والأدوات</h3>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-tinted contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info gsap-reveal">
+          <span class="section-index mono" id="contact-index">07</span>
+          <h2 class="contact-headline" id="contact-title">لنتواصل.</h2>
+          <p class="contact-lead" id="contact-lead"></p>
+
+          <div class="contact-direct glass-panel glass-sheen">
+            <span class="contact-meta-label" id="contact-email-label">البريد الإلكتروني</span>
+            <div class="email-row">
+              <a href="mailto:malekib2210@gmail.com" class="email-link mono" id="contact-email-link">
+                malekib2210@gmail.com
+              </a>
+              <button type="button" class="copy-btn" id="copy-email-btn">نسخ</button>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <span class="contact-meta-label" id="contact-socials-label">حساباتي على منصات التواصل</span>
+            <ul class="social-list gsap-stagger-group" id="social-list"></ul>
+          </div>
+        </div>
+
+        <form class="contact-form glass-panel glass-sheen gsap-reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="input-name" id="label-name">الاسم</label>
+            <input type="text" id="input-name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="input-email" id="label-email">البريد الإلكتروني</label>
+            <input type="email" id="input-email" name="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="input-message" id="label-message">الرسالة</label>
+            <textarea id="input-message" name="message" rows="4" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
+            إرسال عبر البريد
+          </button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner glass-bar">
+      <div class="footer-left">
+        <span id="footer-copy">© 2026</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span id="footer-note">تصميم مالك · قابل للتخصيص بسهولة من ملف data.js</span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-socials" id="footer-socials" aria-label="Social profiles"></ul>
+        <a href="#top" class="back-to-top" id="back-to-top">العودة للأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog glass-panel" role="document">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-image" src="" alt="" />
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-meta-top">
+          <span class="mono modal-number" id="modal-number">01</span>
+          <span class="modal-category" id="modal-category"></span>
+          <span class="mono modal-year" id="modal-year"></span>
+        </div>
+
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-role" id="modal-role"></p>
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-section">
+          <h4 class="modal-subtitle" id="modal-highlights-label">أبرز النتائج</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-subtitle" id="modal-tools-label">الأدوات والتقنيات</h4>
+          <ul class="modal-tools" id="modal-tools"></ul>
+        </div>
+
+        <div class="modal-links" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (graceful fallback built into app.js if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- App Data & Logic -->
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
